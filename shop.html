@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop all Oculus Noctis silver accessories — rings, necklaces, bracelets and earrings. Filter by category and sort by price.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Shop All – Oculus Noctis Silver Accessories</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        /* ==============================
+           SHOP PAGE — Product Card Overrides
+        ============================== */
+        .shop-grid .pro {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Make image wrapper center-aligned and fixed height */
+        .shop-grid .pro .img-wrapper {
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: #1c1c1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shop-grid .pro .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .shop-grid .pro:hover .img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        /* Description block */
+        .shop-grid .pro .des {
+            padding: 16px 16px 12px 16px;
+        }
+
+        /* "View Product" button — shown at bottom of card */
+        .shop-pro-btn {
+            display: block;
+            width: calc(100% - 32px);
+            margin: 0 16px 16px 16px;
+            padding: 12px 0;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #0a0a0a;
+            background: #c0c0c0;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .shop-pro-btn:hover {
+            background: #e8e8e8;
+            color: #0a0a0a;
+        }
+
+        /* On hover — lift the button slightly for a nice feel */
+        .shop-grid .pro:hover .shop-pro-btn {
+            background: #d8d8d8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <section id="header">
+        <a href="index.html">
+            <img src="assets/img/Oculus Noctis (2400 x 1198 px) (1).png" alt="Oculus Noctis Silver Logo" class="logo">
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active-page">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+            </ul>
+        </div>
+    </section>
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+        <h1>The Collection</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a><span>›</span>Shop
+        </div>
+    </div>
+
+    <!-- Shop Layout -->
+    <div class="shop-layout">
+
+        <!-- Sidebar -->
+        <aside class="shop-sidebar">
+            <div class="sidebar-section">
+                <h5>Category</h5>
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="rings">Rings</button>
+                <button class="filter-btn" data-filter="necklaces">Necklaces</button>
+                <button class="filter-btn" data-filter="bracelets">Bracelets</button>
+                <button class="filter-btn" data-filter="earrings">Earrings</button>
+            </div>
+            <div class="sidebar-section">
+                <h5>Price Range</h5>
+                <div class="price-range">
+                    <span>$0</span>
+                    <input type="range" id="price-slider" min="0" max="200" value="200" step="5">
+                    <span id="price-max">$200</span>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h5>Material</h5>
+                <button class="filter-btn active" data-filter="all">925 Sterling Silver</button>
+                <button class="filter-btn" data-filter="oxidized">Oxidized Silver</button>
+                <button class="filter-btn" data-filter="polished">Polished Silver</button>
+            </div>
+        </aside>
+
+        <!-- Products -->
+        <div class="shop-main">
+            <div class="shop-top">
+                <p id="product-count">Showing 16 products</p>
+                <select class="sort-select" id="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name">Name A–Z</option>
+                </select>
+            </div>
+
+            <div class="shop-grid" id="shop-grid">
+
+                <!-- Rings -->
+                <div class="pro" data-category="rings" data-price="28">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/1.png" alt="Crescent Moon Ring">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Rings</span>
+                        <h5>Crescent Moon Ring</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$28.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="rings" data-price="35">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/2.png" alt="Serpent Coil Ring">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Rings</span>
+                        <h5>Serpent Coil Ring</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$35.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="rings" data-price="42">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/3.png" alt="Obsidian Stone Ring">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Rings</span>
+                        <h5>Obsidian Stone Ring</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$42.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="rings" data-price="55">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/4.png" alt="Eternity Band">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Rings</span>
+                        <h5>Eternity Band</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$55.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <!-- Necklaces -->
+                <div class="pro" data-category="necklaces" data-price="38">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/5.png" alt="Midnight Drop Pendant">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Necklaces</span>
+                        <h5>Midnight Drop Pendant</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$38.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="necklaces" data-price="65">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/6.png" alt="Celestial Layering Set">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Necklaces</span>
+                        <h5>Celestial Layering Set</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$65.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="necklaces" data-price="48">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/7.png" alt="Raven Feather Choker">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Necklaces</span>
+                        <h5>Raven Feather Choker</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$48.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="necklaces" data-price="32">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/8.png" alt="Void Circle Pendant">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Necklaces</span>
+                        <h5>Void Circle Pendant</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$32.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <!-- Bracelets -->
+                <div class="pro" data-category="bracelets" data-price="60">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/6 (2).png" alt="Onyx Cuff">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Bracelets</span>
+                        <h5>Onyx Cuff</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$60.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="bracelets" data-price="45">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/7 (2).png" alt="Chain Link Bracelet">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Bracelets</span>
+                        <h5>Chain Link Bracelet</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$45.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="bracelets" data-price="52">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/9 (2).png" alt="Thorned Bangle">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Bracelets</span>
+                        <h5>Thorned Bangle</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$52.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="bracelets" data-price="38">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/1 (3).png" alt="Twisted Wire Bracelet">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Bracelets</span>
+                        <h5>Twisted Wire Bracelet</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$38.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <!-- Earrings -->
+                <div class="pro" data-category="earrings" data-price="34">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/Untitled design (5).png" alt="Geometric Drop Earrings">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Earrings</span>
+                        <h5>Geometric Drop Earrings</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$34.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="earrings" data-price="28">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/2 (3).png" alt="Crescent Hoops">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Earrings</span>
+                        <h5>Crescent Hoops</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$28.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="earrings" data-price="22">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/3 (3).png" alt="Spike Studs">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Earrings</span>
+                        <h5>Spike Studs</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$22.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+                <div class="pro" data-category="earrings" data-price="42">
+                    <a href="product.html">
+                        <div class="img-wrapper">
+                            <img src="assets/img/4 (2).png" alt="Noir Drop Dangles">
+                        </div>
+                    </a>
+                    <div class="des">
+                        <span>Earrings</span>
+                        <h5>Noir Drop Dangles</h5>
+                        <div class="star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>$42.00</h4>
+                    </div>
+                    <a href="product.html" class="shop-pro-btn">View Product</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="section-p1">
+        <div class="newstext">
+            <h4>Stay in the Dark</h4>
+            <p>Receive exclusive updates, new arrivals, and <span>members-only offers</span></p>
+        </div>
+        <div class="form">
+            <input type="email" placeholder="Your email address">
+            <button class="normal">Subscribe</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="col">
+            <div class="footer-brand">Oculus Noctis</div>
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> 123 Silver Lane, Noir District</p>
+            <p><strong>Phone:</strong> +1 (555) 234-5678</p>
+            <p><strong>Hours:</strong> 10:00 – 19:00, Mon – Sat</p>
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+                    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    <a href="https://pinterest.com"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>Navigate</h4>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">Wishlist</a>
+            <a href="#">Track Order</a>
+            <a href="contact.html">Support</a>
+        </div>
+        <div class="col">
+            <h4>Craftsmanship</h4>
+            <p>All pieces are crafted from 925 sterling silver and individually quality-checked before shipping.</p>
+            <p style="margin-top:12px;">Free shipping on orders over $100.</p>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Oculus Noctis — Silver Accessories. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
